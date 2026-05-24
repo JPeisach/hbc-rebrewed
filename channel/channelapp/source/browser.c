@@ -10,6 +10,7 @@
 #include "controls.h"
 #include "i18n.h"
 #include "theme.h"
+#include "title.h"
 #include "view.h"
 
 #include "browser.h"
@@ -55,18 +56,26 @@ void browser_theme_reinit(void) {
     widget_image(&v_browser->widgets[1],
                  view_width - 24 - theme_gfx[THEME_ARROW_RIGHT]->w, 192, 0,
                  theme_gfx[THEME_ARROW_RIGHT], NULL, true,
-                 theme_gfx[THEME_ARROW_RIGHT_FOCUS]);
-    widget_image(&v_browser->widgets[2],
-                 view_width - 32 - theme_gfx[THEME_GECKO_ACTIVE]->w -
-                     theme_gfx[THEME_LAN_ACTIVE]->w,
-                 412, 0, theme_gfx[THEME_GECKO_ACTIVE], theme_gfx[THEME_GECKO],
-                 false, NULL);
-    widget_image(&v_browser->widgets[3],
-                 view_width - 32 - theme_gfx[THEME_GECKO_ACTIVE]->w, 412, 0,
-                 theme_gfx[THEME_LAN_ACTIVE], theme_gfx[THEME_LAN], false,
-                 NULL);
-    widget_set_flag(&v_browser->widgets[2], WF_ENABLED, false);
-    widget_set_flag(&v_browser->widgets[3], WF_ENABLED, false);
+                 theme_gfx[THEME_ARROW_RIGHT_FOCUS]);			 
+	if (is_vwii())
+	{
+		widget_image (&v_browser->widgets[3], view_width - 32 - theme_gfx[THEME_LAN_ACTIVE]->w, 412, 0, theme_gfx[THEME_LAN_ACTIVE], theme_gfx[THEME_LAN], false, NULL);
+		widget_set_flag (&v_browser->widgets[3], WF_ENABLED, false);
+	}
+	else
+	{
+		widget_image(&v_browser->widgets[2],
+					 view_width - 32 - theme_gfx[THEME_GECKO_ACTIVE]->w -
+						 theme_gfx[THEME_LAN_ACTIVE]->w,
+					 412, 0, theme_gfx[THEME_GECKO_ACTIVE], theme_gfx[THEME_GECKO],
+					 false, NULL);
+		widget_image(&v_browser->widgets[3],
+					 view_width - 32 - theme_gfx[THEME_GECKO_ACTIVE]->w, 412, 0,
+					 theme_gfx[THEME_LAN_ACTIVE], theme_gfx[THEME_LAN], false,
+					 NULL);
+		widget_set_flag(&v_browser->widgets[2], WF_ENABLED, false);
+		widget_set_flag(&v_browser->widgets[3], WF_ENABLED, false);
+	}
 
     widget_set_flag(&v_browser->widgets[0], WF_VISIBLE, false);
     widget_set_flag(&v_browser->widgets[1], WF_VISIBLE, false);
