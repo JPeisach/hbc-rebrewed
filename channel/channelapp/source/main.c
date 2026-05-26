@@ -842,7 +842,8 @@ void main_real(void) {
 
     if (restart) {
         gprintf("rebooting console\n");
-        STM_RebootSystem();
+		WII_Initialize();
+		WII_LaunchTitle(0x0001000248435641ULL);
     }
 
     if (shutdown) {
